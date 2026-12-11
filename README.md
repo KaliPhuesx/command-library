@@ -57,7 +57,10 @@ Describe what you need and get just the code, without opening a browser or a cha
 - **"Find a command in Command Library"** searches your library, copies the best match and counts it as a use.
 - **Shortcuts and Spotlight** also offer both actions.
 
-### VS Code extension
+### VS Code / Cursor extension
+Works in VS Code and in Cursor (a VS Code fork, 1.147 base). Install the `.vsix` with
+`cursor --install-extension command-library-0.1.0.vsix` or Extensions ▸ … ▸ Install from VSIX.
+
 | Command | Default key | What it does |
 |---|---|---|
 | Command Library: Search | ⌘⌥L | Live search with the current file's language first. Snippets insert at the cursor; terminal commands are copied |

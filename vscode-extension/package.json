@@ -1,33 +1,66 @@
 {
   "name": "command-library",
   "displayName": "Command Library",
-  "description": "Search, insert and save your personal command library (synced with the Command Library apps).",
+  "description": "Search, insert and save your personal command library in VS Code or Cursor (synced with the Command Library apps).",
   "version": "0.1.0",
   "publisher": "local",
-  "engines": { "vscode": "^1.80.0" },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
   "main": "./extension.js",
   "activationEvents": [],
   "contributes": {
     "commands": [
-      { "command": "commandLibrary.search", "title": "Command Library: Search" },
-      { "command": "commandLibrary.searchTerminal", "title": "Command Library: Search Terminal Commands" },
-      { "command": "commandLibrary.saveSelection", "title": "Command Library: Save Selection" }
+      {
+        "command": "commandLibrary.search",
+        "title": "Command Library: Search"
+      },
+      {
+        "command": "commandLibrary.searchTerminal",
+        "title": "Command Library: Search Terminal Commands"
+      },
+      {
+        "command": "commandLibrary.saveSelection",
+        "title": "Command Library: Save Selection"
+      }
     ],
     "keybindings": [
-      { "command": "commandLibrary.search", "key": "ctrl+alt+l", "mac": "cmd+alt+l" }
+      {
+        "command": "commandLibrary.search",
+        "key": "ctrl+alt+l",
+        "mac": "cmd+alt+l"
+      }
     ],
     "menus": {
       "editor/context": [
-        { "command": "commandLibrary.saveSelection", "when": "editorHasSelection", "group": "9_cutcopypaste" }
+        {
+          "command": "commandLibrary.saveSelection",
+          "when": "editorHasSelection",
+          "group": "9_cutcopypaste"
+        }
       ]
     },
     "configuration": {
       "title": "Command Library",
       "properties": {
-        "commandLibrary.libraryPath": { "type": "string", "default": "", "description": "Path to library.json. Empty = iCloud Drive container, else ~/.commandlibrary/library.json." },
-        "commandLibrary.sendToTerminal": { "type": "boolean", "default": false, "description": "Also paste terminal commands into the active terminal (not executed)." }
+        "commandLibrary.libraryPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to library.json. Empty = iCloud Drive container, else ~/.commandlibrary/library.json."
+        },
+        "commandLibrary.sendToTerminal": {
+          "type": "boolean",
+          "default": false,
+          "description": "Also paste terminal commands into the active terminal (not executed)."
+        }
       }
     }
   },
-  "scripts": { "test": "node test/lib.test.js" }
+  "scripts": {
+    "test": "node test/lib.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KaliPhuesx/command-library.git"
+  }
 }
