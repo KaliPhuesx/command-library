@@ -1,0 +1,70 @@
+# Generate the Xcode project with: brew install xcodegen && cd Apps && xcodegen
+# (Set DEVELOPMENT_TEAM; the iCloud container needs a paid developer account.)
+name: CommandLibrary
+options: { bundleIdPrefix: com.commandlibrary, deploymentTarget: { macOS: "14.0", iOS: "17.0" } }
+settings: { base: { DEVELOPMENT_TEAM: "", SWIFT_VERSION: "5.9" } }
+packages:
+  CommandLibraryKit: { path: .. }
+targets:
+  CommandLibraryMac:
+    type: application
+    platform: macOS
+    sources: [Shared, macOS]
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.commandlibrary.mac } }
+    dependencies:
+      - package: CommandLibraryKit
+      - target: CommandLibraryXcodeExtension
+        embed: true
+    entitlements: &ent
+      path: Entitlements.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.developer.icloud-container-identifiers: [iCloud.com.commandlibrary]
+        com.apple.developer.icloud-services: [CloudDocuments]
+        com.apple.developer.ubiquity-container-identifiers: [iCloud.com.commandlibrary]
+    info:
+      path: Mac-Info.plist
+      properties:
+        NSUbiquitousContainers:
+          iCloud.com.commandlibrary:
+            NSUbiquitousContainerIsDocumentScopePublic: true
+            NSUbiquitousContainerName: Command Library
+            NSUbiquitousContainerSupportedFolderLevels: Any
+  CommandLibraryXcodeExtension:
+    type: xcode-extension
+    platform: macOS
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.commandlibrary.mac.editor } }
+    sources: [XcodeExtension, Shared/LibraryStore+App.swift]
+    dependencies: [{ package: CommandLibraryKit }]
+    entitlements: *ent
+    info:
+      path: Ext-Info.plist
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.dt.Xcode.extension.source-editor
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SourceEditorExtension
+          NSExtensionAttributes:
+            XCSourceEditorExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SourceEditorExtension
+            XCSourceEditorCommandDefinitions: []
+  CommandLibraryiOS:
+    type: application
+    platform: iOS
+    sources: [Shared, iOS]
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.commandlibrary.ios } }
+    dependencies: [{ package: CommandLibraryKit }]
+    entitlements:
+      path: iOS.entitlements
+      properties:
+        com.apple.developer.icloud-container-identifiers: [iCloud.com.commandlibrary]
+        com.apple.developer.icloud-services: [CloudDocuments]
+        com.apple.developer.ubiquity-container-identifiers: [iCloud.com.commandlibrary]
+    info:
+      path: iOS-Info.plist
+      properties:
+        UILaunchScreen: {}
+        NSUbiquitousContainers:
+          iCloud.com.commandlibrary:
+            NSUbiquitousContainerIsDocumentScopePublic: true
+            NSUbiquitousContainerName: Command Library
+            NSUbiquitousContainerSupportedFolderLevels: Any
